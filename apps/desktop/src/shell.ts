@@ -473,7 +473,7 @@ export class Shell {
   /** Send a named action directly to the top screen, falling back to shell actions. */
   dispatchAction(action: string): boolean {
     const top = this.top();
-    if (top?.action?.(action)) return true;
+    if (top?.action?.(action, { chord: null, key: "", ctrlKey: false, altKey: false, shiftKey: false, native: null })) return true;
     return this.runShellAction(action);
   }
 
